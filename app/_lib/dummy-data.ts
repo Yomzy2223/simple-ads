@@ -13,6 +13,9 @@ import {
   SocialAccount,
   PortfolioItem,
   PricingRate,
+  PaymentMethod,
+  WithdrawalRequest,
+  CreatorBalance,
 } from './types';
 
 // ===================================
@@ -861,6 +864,1159 @@ export const getApplicationsByCampaignId = (campaignId: string): Application[] =
 
 export const getApplicationsByCreatorId = (creatorId: string): Application[] => {
   return applications.filter((a) => a.creatorId === creatorId);
+};
+
+// ===================================
+// CONVERSATIONS & MESSAGES
+// ===================================
+
+export const conversations = [
+  {
+    id: 'conv-1',
+    brandId: 'brand-1',
+    creatorId: 'creator-1',
+    campaignId: 'campaign-1',
+    campaignTitle: 'Summer Skincare Launch',
+    lastMessage: {
+      id: 'msg-1-5',
+      senderId: 'creator-1',
+      content: "Perfect! I'll have the draft ready by Friday.",
+      createdAt: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
+      status: 'read' as const,
+    },
+    unreadCount: 0,
+    updatedAt: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
+  },
+  {
+    id: 'conv-2',
+    brandId: 'brand-1',
+    creatorId: 'creator-3',
+    campaignId: 'campaign-2',
+    campaignTitle: 'Fall Fashion Collection',
+    lastMessage: {
+      id: 'msg-2-3',
+      senderId: 'brand-1',
+      content: 'Great work on the last campaign! Are you available for another collaboration?',
+      createdAt: new Date(Date.now() - 5 * 60 * 60 * 1000).toISOString(),
+      status: 'delivered' as const,
+    },
+    unreadCount: 1,
+    updatedAt: new Date(Date.now() - 5 * 60 * 60 * 1000).toISOString(),
+  },
+  {
+    id: 'conv-3',
+    brandId: 'brand-2',
+    creatorId: 'creator-1',
+    campaignId: 'campaign-5',
+    campaignTitle: 'Tech Gadget Review',
+    lastMessage: {
+      id: 'msg-3-2',
+      senderId: 'creator-1',
+      content: 'Thanks for the opportunity! When should I expect the product to arrive?',
+      createdAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
+      status: 'read' as const,
+    },
+    unreadCount: 0,
+    updatedAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
+  },
+  {
+    id: 'conv-4',
+    brandId: 'brand-1',
+    creatorId: 'creator-5',
+    campaignId: 'campaign-3',
+    campaignTitle: 'Fitness App Launch',
+    lastMessage: {
+      id: 'msg-4-1',
+      senderId: 'creator-5',
+      content: 'Hi! I just submitted my application. Would love to discuss the campaign details.',
+      createdAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
+      status: 'sent' as const,
+    },
+    unreadCount: 2,
+    updatedAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
+  },
+  {
+    id: 'conv-5',
+    brandId: 'brand-3',
+    creatorId: 'creator-2',
+    campaignId: 'campaign-10',
+    campaignTitle: 'Sustainable Fashion Line',
+    lastMessage: {
+      id: 'msg-5-4',
+      senderId: 'brand-3',
+      content: 'The campaign is going live next week. Excited to work with you!',
+      createdAt: new Date(Date.now() - 6 * 60 * 60 * 1000).toISOString(),
+      status: 'read' as const,
+    },
+    unreadCount: 0,
+    updatedAt: new Date(Date.now() - 6 * 60 * 60 * 1000).toISOString(),
+  },
+  {
+    id: 'conv-6',
+    brandId: 'brand-1',
+    creatorId: 'creator-2',
+    campaignId: 'campaign-4',
+    campaignTitle: 'Holiday Gift Guide',
+    lastMessage: {
+      id: 'msg-6-4',
+      senderId: 'creator-2',
+      content: 'Just finished editing the photos! They turned out amazing. Sending over the preview now.',
+      createdAt: new Date(Date.now() - 30 * 60 * 1000).toISOString(),
+      status: 'sent' as const,
+    },
+    unreadCount: 1,
+    updatedAt: new Date(Date.now() - 30 * 60 * 1000).toISOString(),
+  },
+  {
+    id: 'conv-7',
+    brandId: 'brand-1',
+    creatorId: 'creator-7',
+    campaignId: 'campaign-6',
+    campaignTitle: 'Glow Up Skincare Routine',
+    lastMessage: {
+      id: 'msg-7-6',
+      senderId: 'brand-1',
+      content: 'Love the energy in your content! The engagement has been incredible. Thank you!',
+      createdAt: new Date(Date.now() - 12 * 60 * 60 * 1000).toISOString(),
+      status: 'read' as const,
+    },
+    unreadCount: 0,
+    updatedAt: new Date(Date.now() - 12 * 60 * 60 * 1000).toISOString(),
+  },
+  {
+    id: 'conv-8',
+    brandId: 'brand-1',
+    creatorId: 'creator-10',
+    campaignId: 'campaign-8',
+    campaignTitle: 'Spring Makeup Trends',
+    lastMessage: {
+      id: 'msg-8-3',
+      senderId: 'creator-10',
+      content: 'Quick question - can I feature the products in my upcoming YouTube video as well?',
+      createdAt: new Date(Date.now() - 4 * 60 * 60 * 1000).toISOString(),
+      status: 'sent' as const,
+    },
+    unreadCount: 1,
+    updatedAt: new Date(Date.now() - 4 * 60 * 60 * 1000).toISOString(),
+  },
+  {
+    id: 'conv-9',
+    brandId: 'brand-1',
+    creatorId: 'creator-15',
+    campaignId: 'campaign-12',
+    campaignTitle: 'Self-Care Sunday Series',
+    lastMessage: {
+      id: 'msg-9-2',
+      senderId: 'brand-1',
+      content: "Hi Rachel! We'd love to have you as part of our Self-Care Sunday series. Are you available to start next week?",
+      createdAt: new Date(Date.now() - 8 * 60 * 60 * 1000).toISOString(),
+      status: 'delivered' as const,
+    },
+    unreadCount: 0,
+    updatedAt: new Date(Date.now() - 8 * 60 * 60 * 1000).toISOString(),
+  },
+  {
+    id: 'conv-10',
+    brandId: 'brand-1',
+    creatorId: 'creator-4',
+    campaignId: 'campaign-15',
+    campaignTitle: 'Skincare Myths Debunked',
+    lastMessage: {
+      id: 'msg-10-5',
+      senderId: 'creator-4',
+      content: 'Perfect! I have some great ideas for the TikTok series. When can we schedule a call to discuss?',
+      createdAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
+      status: 'read' as const,
+    },
+    unreadCount: 0,
+    updatedAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
+  },
+];
+
+export const messages = [
+  // Conversation 1: brand-1 <-> creator-1
+  {
+    id: 'msg-1-1',
+    conversationId: 'conv-1',
+    senderId: 'brand-1',
+    content: "Hi Emma! We loved your application. Would you be interested in discussing the campaign details?",
+    createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
+    status: 'read' as const,
+  },
+  {
+    id: 'msg-1-2',
+    conversationId: 'conv-1',
+    senderId: 'creator-1',
+    content: "Hi Sarah! Absolutely, I'd love to learn more about the campaign. The Summer Skincare Launch sounds perfect for my audience.",
+    createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000 + 30 * 60 * 1000).toISOString(),
+    status: 'read' as const,
+  },
+  {
+    id: 'msg-1-3',
+    conversationId: 'conv-1',
+    senderId: 'brand-1',
+    content: "Great! We're looking for 3 Instagram posts and 2 reels showcasing our new product line. The budget is $5,000. Does that work for you?",
+    createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000 + 1 * 60 * 60 * 1000).toISOString(),
+    status: 'read' as const,
+  },
+  {
+    id: 'msg-1-4',
+    conversationId: 'conv-1',
+    senderId: 'creator-1',
+    content: "That sounds perfect! I can definitely deliver that. When would you need the content by?",
+    createdAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
+    status: 'read' as const,
+  },
+  {
+    id: 'msg-1-5',
+    conversationId: 'conv-1',
+    senderId: 'brand-1',
+    content: "We'd need everything by the end of next week. Can you send over a draft by Friday for our review?",
+    createdAt: new Date(Date.now() - 2 * 60 * 60 * 1000 - 10 * 60 * 1000).toISOString(),
+    status: 'read' as const,
+  },
+  {
+    id: 'msg-1-6',
+    conversationId: 'conv-1',
+    senderId: 'creator-1',
+    content: "Perfect! I'll have the draft ready by Friday.",
+    createdAt: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
+    status: 'read' as const,
+  },
+
+  // Conversation 2: brand-1 <-> creator-3
+  {
+    id: 'msg-2-1',
+    conversationId: 'conv-2',
+    senderId: 'creator-3',
+    content: "Hi! Thanks for accepting my application. I'm excited to work on the Fall Fashion Collection!",
+    createdAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
+    status: 'read' as const,
+  },
+  {
+    id: 'msg-2-2',
+    conversationId: 'conv-2',
+    senderId: 'brand-1',
+    content: "We're excited too! The pieces will be shipped to you next week. Looking forward to seeing your creative vision!",
+    createdAt: new Date(Date.now() - 6 * 24 * 60 * 60 * 1000).toISOString(),
+    status: 'read' as const,
+  },
+  {
+    id: 'msg-2-3',
+    conversationId: 'conv-2',
+    senderId: 'brand-1',
+    content: "Great work on the last campaign! Are you available for another collaboration?",
+    createdAt: new Date(Date.now() - 5 * 60 * 60 * 1000).toISOString(),
+    status: 'delivered' as const,
+  },
+
+  // Conversation 3: brand-2 <-> creator-1
+  {
+    id: 'msg-3-1',
+    conversationId: 'conv-3',
+    senderId: 'brand-2',
+    content: "Hi Emma! We'd love to have you review our latest tech gadget. Shipping details will be sent to your email.",
+    createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
+    status: 'read' as const,
+  },
+  {
+    id: 'msg-3-2',
+    conversationId: 'conv-3',
+    senderId: 'creator-1',
+    content: "Thanks for the opportunity! When should I expect the product to arrive?",
+    createdAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
+    status: 'read' as const,
+  },
+
+  // Conversation 4: brand-1 <-> creator-5
+  {
+    id: 'msg-4-1',
+    conversationId: 'conv-4',
+    senderId: 'creator-5',
+    content: "Hi! I just submitted my application. Would love to discuss the campaign details.",
+    createdAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
+    status: 'sent' as const,
+  },
+  {
+    id: 'msg-4-2',
+    conversationId: 'conv-4',
+    senderId: 'brand-1',
+    content: "Hi David! Thanks for your interest. We're reviewing applications now and will get back to you soon.",
+    createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
+    status: 'sent' as const,
+  },
+
+  // Conversation 5: brand-3 <-> creator-2
+  {
+    id: 'msg-5-1',
+    conversationId: 'conv-5',
+    senderId: 'brand-3',
+    content: "Hi Sophia! We're thrilled to work with you on our Sustainable Fashion Line campaign.",
+    createdAt: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString(),
+    status: 'read' as const,
+  },
+  {
+    id: 'msg-5-2',
+    conversationId: 'conv-5',
+    senderId: 'creator-2',
+    content: "Thank you! I'm passionate about sustainable fashion and can't wait to showcase your pieces.",
+    createdAt: new Date(Date.now() - 9 * 24 * 60 * 60 * 1000).toISOString(),
+    status: 'read' as const,
+  },
+  {
+    id: 'msg-5-3',
+    conversationId: 'conv-5',
+    senderId: 'creator-2',
+    content: "Quick question - will the pieces need to be returned after the campaign?",
+    createdAt: new Date(Date.now() - 8 * 24 * 60 * 60 * 1000).toISOString(),
+    status: 'read' as const,
+  },
+  {
+    id: 'msg-5-4',
+    conversationId: 'conv-5',
+    senderId: 'brand-3',
+    content: "No need to return them! They're yours to keep. The campaign is going live next week. Excited to work with you!",
+    createdAt: new Date(Date.now() - 6 * 60 * 60 * 1000).toISOString(),
+    status: 'read' as const,
+  },
+
+  // Conversation 6: brand-1 <-> creator-2
+  {
+    id: 'msg-6-1',
+    conversationId: 'conv-6',
+    senderId: 'brand-1',
+    content: "Hi Sophia! We loved your work on past campaigns. Would you be interested in our Holiday Gift Guide campaign?",
+    createdAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
+    status: 'read' as const,
+  },
+  {
+    id: 'msg-6-2',
+    conversationId: 'conv-6',
+    senderId: 'creator-2',
+    content: "Hi Sarah! Yes, absolutely! I'd love to be part of the Holiday Gift Guide. What's the timeline?",
+    createdAt: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000).toISOString(),
+    status: 'read' as const,
+  },
+  {
+    id: 'msg-6-3',
+    conversationId: 'conv-6',
+    senderId: 'brand-1',
+    content: "Perfect! We need the content by the end of this week. We'll send over the products tomorrow. Can you create 5 posts featuring different gift ideas?",
+    createdAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
+    status: 'read' as const,
+  },
+  {
+    id: 'msg-6-4',
+    conversationId: 'conv-6',
+    senderId: 'creator-2',
+    content: 'Just finished editing the photos! They turned out amazing. Sending over the preview now.',
+    createdAt: new Date(Date.now() - 30 * 60 * 1000).toISOString(),
+    status: 'sent' as const,
+  },
+
+  // Conversation 7: brand-1 <-> creator-7
+  {
+    id: 'msg-7-1',
+    conversationId: 'conv-7',
+    senderId: 'creator-7',
+    content: "Hey! Thanks for choosing me for the Glow Up campaign. I'm so excited!",
+    createdAt: new Date(Date.now() - 20 * 24 * 60 * 60 * 1000).toISOString(),
+    status: 'read' as const,
+  },
+  {
+    id: 'msg-7-2',
+    conversationId: 'conv-7',
+    senderId: 'brand-1',
+    content: "We're excited too! Your aesthetic is perfect for this campaign. We'll ship the products out today.",
+    createdAt: new Date(Date.now() - 19 * 24 * 60 * 60 * 1000).toISOString(),
+    status: 'read' as const,
+  },
+  {
+    id: 'msg-7-3',
+    conversationId: 'conv-7',
+    senderId: 'creator-7',
+    content: "Got the package! Everything looks amazing. I'm planning a morning skincare routine video.",
+    createdAt: new Date(Date.now() - 15 * 24 * 60 * 60 * 1000).toISOString(),
+    status: 'read' as const,
+  },
+  {
+    id: 'msg-7-4',
+    conversationId: 'conv-7',
+    senderId: 'creator-7',
+    content: "Just posted the first reel! The lighting came out perfect. Check it out!",
+    createdAt: new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString(),
+    status: 'read' as const,
+  },
+  {
+    id: 'msg-7-5',
+    conversationId: 'conv-7',
+    senderId: 'brand-1',
+    content: "WOW! The video is absolutely stunning. The engagement is already through the roof - 50K views in 2 hours!",
+    createdAt: new Date(Date.now() - 13 * 24 * 60 * 60 * 1000).toISOString(),
+    status: 'read' as const,
+  },
+  {
+    id: 'msg-7-6',
+    conversationId: 'conv-7',
+    senderId: 'brand-1',
+    content: 'Love the energy in your content! The engagement has been incredible. Thank you!',
+    createdAt: new Date(Date.now() - 12 * 60 * 60 * 1000).toISOString(),
+    status: 'read' as const,
+  },
+
+  // Conversation 8: brand-1 <-> creator-10
+  {
+    id: 'msg-8-1',
+    conversationId: 'conv-8',
+    senderId: 'brand-1',
+    content: "Hi Lisa! We're launching a Spring Makeup Trends campaign and think you'd be perfect. Interested?",
+    createdAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
+    status: 'read' as const,
+  },
+  {
+    id: 'msg-8-2',
+    conversationId: 'conv-8',
+    senderId: 'creator-10',
+    content: "Yes! I'm definitely interested. I've been following your brand for years. What are you thinking?",
+    createdAt: new Date(Date.now() - 6 * 24 * 60 * 60 * 1000).toISOString(),
+    status: 'read' as const,
+  },
+  {
+    id: 'msg-8-3',
+    conversationId: 'conv-8',
+    senderId: 'creator-10',
+    content: 'Quick question - can I feature the products in my upcoming YouTube video as well?',
+    createdAt: new Date(Date.now() - 4 * 60 * 60 * 1000).toISOString(),
+    status: 'sent' as const,
+  },
+
+  // Conversation 9: brand-1 <-> creator-15
+  {
+    id: 'msg-9-1',
+    conversationId: 'conv-9',
+    senderId: 'creator-15',
+    content: "Hi! I saw your Self-Care Sunday campaign and I'm really interested in collaborating.",
+    createdAt: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString(),
+    status: 'read' as const,
+  },
+  {
+    id: 'msg-9-2',
+    conversationId: 'conv-9',
+    senderId: 'brand-1',
+    content: "Hi Rachel! We'd love to have you as part of our Self-Care Sunday series. Are you available to start next week?",
+    createdAt: new Date(Date.now() - 8 * 60 * 60 * 1000).toISOString(),
+    status: 'delivered' as const,
+  },
+
+  // Conversation 10: brand-1 <-> creator-4
+  {
+    id: 'msg-10-1',
+    conversationId: 'conv-10',
+    senderId: 'brand-1',
+    content: "Hi Olivia! We're doing a Skincare Myths Debunked series and your science-based approach would be perfect.",
+    createdAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
+    status: 'read' as const,
+  },
+  {
+    id: 'msg-10-2',
+    conversationId: 'conv-10',
+    senderId: 'creator-4',
+    content: "Love this concept! I've been wanting to do more myth-busting content. What myths are we tackling?",
+    createdAt: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000).toISOString(),
+    status: 'read' as const,
+  },
+  {
+    id: 'msg-10-3',
+    conversationId: 'conv-10',
+    senderId: 'brand-1',
+    content: "We're thinking: 'Natural = Safe', 'Expensive = Better', 'You need a 10-step routine'. What do you think?",
+    createdAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
+    status: 'read' as const,
+  },
+  {
+    id: 'msg-10-4',
+    conversationId: 'conv-10',
+    senderId: 'creator-4',
+    content: "These are PERFECT! I have so much to say about the natural fallacy especially. My audience will love this.",
+    createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
+    status: 'read' as const,
+  },
+  {
+    id: 'msg-10-5',
+    conversationId: 'conv-10',
+    senderId: 'creator-4',
+    content: 'Perfect! I have some great ideas for the TikTok series. When can we schedule a call to discuss?',
+    createdAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
+    status: 'read' as const,
+  },
+];
+
+// ===================================
+// PAYMENT METHODS
+// ===================================
+
+export const paymentMethods: PaymentMethod[] = [
+  // Creator 1 - Jessica Williams
+  {
+    id: 'pm-1',
+    userId: 'creator-1',
+    type: 'paypal',
+    email: 'jessica.williams.payments@gmail.com',
+    isDefault: true,
+    isVerified: true,
+    createdAt: '2024-02-15T10:00:00Z',
+    verifiedAt: '2024-02-15T11:30:00Z',
+  },
+  {
+    id: 'pm-2',
+    userId: 'creator-1',
+    type: 'bank_account',
+    accountHolderName: 'Jessica Williams',
+    accountNumber: '****1234',
+    routingNumber: '****5678',
+    bankName: 'Chase Bank',
+    isDefault: false,
+    isVerified: true,
+    createdAt: '2024-03-20T10:00:00Z',
+    verifiedAt: '2024-03-21T09:00:00Z',
+  },
+  // Creator 2 - Tom Rodriguez
+  {
+    id: 'pm-3',
+    userId: 'creator-2',
+    type: 'stripe',
+    last4: '4242',
+    brand: 'Visa',
+    expiryMonth: '12',
+    expiryYear: '2026',
+    isDefault: true,
+    isVerified: true,
+    createdAt: '2024-01-20T10:00:00Z',
+    verifiedAt: '2024-01-20T10:15:00Z',
+  },
+  {
+    id: 'pm-4',
+    userId: 'creator-2',
+    type: 'paypal',
+    email: 'tom.tech@paypal.com',
+    isDefault: false,
+    isVerified: true,
+    createdAt: '2024-02-10T10:00:00Z',
+    verifiedAt: '2024-02-10T11:00:00Z',
+  },
+  // Creator 3 - Sophia Anderson
+  {
+    id: 'pm-5',
+    userId: 'creator-3',
+    type: 'bank_account',
+    accountHolderName: 'Sophia Anderson',
+    accountNumber: '****9876',
+    routingNumber: '****5432',
+    bankName: 'Bank of America',
+    isDefault: true,
+    isVerified: true,
+    createdAt: '2024-01-25T10:00:00Z',
+    verifiedAt: '2024-01-26T14:00:00Z',
+  },
+  // Creator 4 - Olivia Parker
+  {
+    id: 'pm-6',
+    userId: 'creator-4',
+    type: 'paypal',
+    email: 'olivia.parker.biz@gmail.com',
+    isDefault: true,
+    isVerified: true,
+    createdAt: '2024-02-05T10:00:00Z',
+    verifiedAt: '2024-02-05T10:30:00Z',
+  },
+  // Creator 5 - Marcus Thompson
+  {
+    id: 'pm-7',
+    userId: 'creator-5',
+    type: 'stripe',
+    last4: '5555',
+    brand: 'Mastercard',
+    expiryMonth: '09',
+    expiryYear: '2027',
+    isDefault: true,
+    isVerified: true,
+    createdAt: '2024-03-01T10:00:00Z',
+    verifiedAt: '2024-03-01T10:20:00Z',
+  },
+];
+
+// ===================================
+// CREATOR BALANCES
+// ===================================
+
+export const creatorBalances: CreatorBalance[] = [
+  {
+    userId: 'creator-1',
+    available: 3450.00,
+    pending: 2800.00,
+    escrowed: 5500.00,
+    lifetime: 47850.00,
+    totalWithdrawn: 36000.00,
+    lastPayoutDate: '2025-10-25T10:00:00Z',
+    nextPayoutDate: '2025-11-15T10:00:00Z',
+  },
+  {
+    userId: 'creator-2',
+    available: 5200.00,
+    pending: 4200.00,
+    escrowed: 8500.00,
+    lifetime: 89450.00,
+    totalWithdrawn: 71550.00,
+    lastPayoutDate: '2025-10-28T10:00:00Z',
+  },
+  {
+    userId: 'creator-3',
+    available: 2150.00,
+    pending: 3100.00,
+    escrowed: 4200.00,
+    lifetime: 52300.00,
+    totalWithdrawn: 43050.00,
+    lastPayoutDate: '2025-10-20T10:00:00Z',
+    nextPayoutDate: '2025-11-10T10:00:00Z',
+  },
+  {
+    userId: 'creator-4',
+    available: 890.50,
+    pending: 1500.00,
+    escrowed: 2800.00,
+    lifetime: 28740.50,
+    totalWithdrawn: 23550.00,
+    lastPayoutDate: '2025-10-22T10:00:00Z',
+  },
+  {
+    userId: 'creator-5',
+    available: 6780.00,
+    pending: 5400.00,
+    escrowed: 12000.00,
+    lifetime: 127890.00,
+    totalWithdrawn: 103710.00,
+    lastPayoutDate: '2025-10-30T10:00:00Z',
+    nextPayoutDate: '2025-11-20T10:00:00Z',
+  },
+];
+
+// ===================================
+// TRANSACTIONS
+// ===================================
+
+export const transactions: Transaction[] = [
+  // Creator 1 - Jessica Williams - Recent transactions
+  {
+    id: 'txn-1',
+    type: 'payment',
+    amount: 2250.00,
+    status: 'completed',
+    description: 'Payment received for Glossier Beauty campaign',
+    createdAt: '2025-10-28T14:30:00Z',
+    completedAt: '2025-10-28T14:30:00Z',
+    relatedTo: {
+      type: 'campaign',
+      id: 'campaign-1',
+      title: 'Summer Skincare Launch',
+    },
+  },
+  {
+    id: 'txn-2',
+    type: 'fee',
+    amount: -250.00,
+    status: 'completed',
+    description: 'Platform fee (10%)',
+    createdAt: '2025-10-28T14:30:00Z',
+    completedAt: '2025-10-28T14:30:00Z',
+    relatedTo: {
+      type: 'campaign',
+      id: 'campaign-1',
+      title: 'Summer Skincare Launch',
+    },
+  },
+  {
+    id: 'txn-3',
+    type: 'withdrawal',
+    amount: -1500.00,
+    status: 'completed',
+    description: 'Withdrawal to PayPal (jessica.williams.payments@gmail.com)',
+    createdAt: '2025-10-25T09:15:00Z',
+    completedAt: '2025-10-25T11:45:00Z',
+    relatedTo: {
+      type: 'withdrawal',
+      id: 'wd-1',
+    },
+  },
+  {
+    id: 'txn-4',
+    type: 'fee',
+    amount: -2.50,
+    status: 'completed',
+    description: 'Withdrawal processing fee',
+    createdAt: '2025-10-25T09:15:00Z',
+    completedAt: '2025-10-25T09:15:00Z',
+    relatedTo: {
+      type: 'withdrawal',
+      id: 'wd-1',
+    },
+  },
+  {
+    id: 'txn-5',
+    type: 'release',
+    amount: 3150.00,
+    status: 'completed',
+    description: 'Escrowed funds released for FitFusion campaign',
+    createdAt: '2025-10-20T16:00:00Z',
+    completedAt: '2025-10-20T16:00:00Z',
+    relatedTo: {
+      type: 'campaign',
+      id: 'campaign-3',
+      title: 'Wellness Journey Series',
+    },
+  },
+  {
+    id: 'txn-6',
+    type: 'fee',
+    amount: -350.00,
+    status: 'completed',
+    description: 'Platform fee (10%)',
+    createdAt: '2025-10-20T16:00:00Z',
+    completedAt: '2025-10-20T16:00:00Z',
+    relatedTo: {
+      type: 'campaign',
+      id: 'campaign-3',
+      title: 'Wellness Journey Series',
+    },
+  },
+  {
+    id: 'txn-7',
+    type: 'escrow',
+    amount: 2500.00,
+    status: 'completed',
+    description: 'Payment escrowed for Urban Threads campaign',
+    createdAt: '2025-10-18T10:00:00Z',
+    completedAt: '2025-10-18T10:00:00Z',
+    relatedTo: {
+      type: 'campaign',
+      id: 'campaign-4',
+      title: 'Street Style Collection',
+    },
+  },
+  {
+    id: 'txn-8',
+    type: 'withdrawal',
+    amount: -2000.00,
+    status: 'completed',
+    description: 'Withdrawal to Chase Bank (****1234)',
+    createdAt: '2025-10-15T08:20:00Z',
+    completedAt: '2025-10-17T14:30:00Z',
+    relatedTo: {
+      type: 'withdrawal',
+      id: 'wd-2',
+    },
+  },
+  {
+    id: 'txn-9',
+    type: 'fee',
+    amount: -2.50,
+    status: 'completed',
+    description: 'Withdrawal processing fee',
+    createdAt: '2025-10-15T08:20:00Z',
+    completedAt: '2025-10-15T08:20:00Z',
+    relatedTo: {
+      type: 'withdrawal',
+      id: 'wd-2',
+    },
+  },
+  {
+    id: 'txn-10',
+    type: 'payment',
+    amount: 1800.00,
+    status: 'completed',
+    description: 'Payment received for Glossier Beauty collaboration',
+    createdAt: '2025-10-10T12:00:00Z',
+    completedAt: '2025-10-10T12:00:00Z',
+    relatedTo: {
+      type: 'campaign',
+      id: 'campaign-1',
+      title: 'Summer Skincare Launch',
+    },
+  },
+  {
+    id: 'txn-11',
+    type: 'fee',
+    amount: -200.00,
+    status: 'completed',
+    description: 'Platform fee (10%)',
+    createdAt: '2025-10-10T12:00:00Z',
+    completedAt: '2025-10-10T12:00:00Z',
+  },
+
+  // Creator 2 - Tom Rodriguez - Tech campaigns
+  {
+    id: 'txn-12',
+    type: 'payment',
+    amount: 4500.00,
+    status: 'completed',
+    description: 'Payment received for TechFlow campaign',
+    createdAt: '2025-10-29T15:00:00Z',
+    completedAt: '2025-10-29T15:00:00Z',
+    relatedTo: {
+      type: 'campaign',
+      id: 'campaign-2',
+      title: 'TechFlow Product Launch',
+    },
+  },
+  {
+    id: 'txn-13',
+    type: 'fee',
+    amount: -500.00,
+    status: 'completed',
+    description: 'Platform fee (10%)',
+    createdAt: '2025-10-29T15:00:00Z',
+    completedAt: '2025-10-29T15:00:00Z',
+  },
+  {
+    id: 'txn-14',
+    type: 'withdrawal',
+    amount: -3000.00,
+    status: 'completed',
+    description: 'Withdrawal to Visa card (****4242)',
+    createdAt: '2025-10-28T10:30:00Z',
+    completedAt: '2025-10-28T12:00:00Z',
+    relatedTo: {
+      type: 'withdrawal',
+      id: 'wd-3',
+    },
+  },
+  {
+    id: 'txn-15',
+    type: 'fee',
+    amount: -2.50,
+    status: 'completed',
+    description: 'Withdrawal processing fee',
+    createdAt: '2025-10-28T10:30:00Z',
+    completedAt: '2025-10-28T10:30:00Z',
+  },
+  {
+    id: 'txn-16',
+    type: 'escrow',
+    amount: 5000.00,
+    status: 'completed',
+    description: 'Payment escrowed for TechFlow Series',
+    createdAt: '2025-10-25T09:00:00Z',
+    completedAt: '2025-10-25T09:00:00Z',
+    relatedTo: {
+      type: 'campaign',
+      id: 'campaign-2',
+      title: 'TechFlow Product Launch',
+    },
+  },
+
+  // Creator 3 - Sophia Anderson - Fitness
+  {
+    id: 'txn-17',
+    type: 'release',
+    amount: 2790.00,
+    status: 'completed',
+    description: 'Escrowed funds released for FitFusion campaign',
+    createdAt: '2025-10-26T14:00:00Z',
+    completedAt: '2025-10-26T14:00:00Z',
+    relatedTo: {
+      type: 'campaign',
+      id: 'campaign-3',
+      title: 'Wellness Journey Series',
+    },
+  },
+  {
+    id: 'txn-18',
+    type: 'fee',
+    amount: -310.00,
+    status: 'completed',
+    description: 'Platform fee (10%)',
+    createdAt: '2025-10-26T14:00:00Z',
+    completedAt: '2025-10-26T14:00:00Z',
+  },
+  {
+    id: 'txn-19',
+    type: 'withdrawal',
+    amount: -1800.00,
+    status: 'processing',
+    description: 'Withdrawal to Bank of America (****9876)',
+    createdAt: '2025-11-01T11:20:00Z',
+    relatedTo: {
+      type: 'withdrawal',
+      id: 'wd-4',
+    },
+  },
+  {
+    id: 'txn-20',
+    type: 'fee',
+    amount: -2.50,
+    status: 'completed',
+    description: 'Withdrawal processing fee',
+    createdAt: '2025-11-01T11:20:00Z',
+    completedAt: '2025-11-01T11:20:00Z',
+  },
+
+  // Creator 4 - Olivia Parker
+  {
+    id: 'txn-21',
+    type: 'payment',
+    amount: 1350.00,
+    status: 'completed',
+    description: 'Payment received for Glossier Beauty campaign',
+    createdAt: '2025-10-24T10:00:00Z',
+    completedAt: '2025-10-24T10:00:00Z',
+    relatedTo: {
+      type: 'campaign',
+      id: 'campaign-1',
+      title: 'Summer Skincare Launch',
+    },
+  },
+  {
+    id: 'txn-22',
+    type: 'fee',
+    amount: -150.00,
+    status: 'completed',
+    description: 'Platform fee (10%)',
+    createdAt: '2025-10-24T10:00:00Z',
+    completedAt: '2025-10-24T10:00:00Z',
+  },
+  {
+    id: 'txn-23',
+    type: 'escrow',
+    amount: 1500.00,
+    status: 'pending',
+    description: 'Payment being escrowed for TechFlow campaign',
+    createdAt: '2025-11-02T09:00:00Z',
+  },
+
+  // Creator 5 - Marcus Thompson - Gaming
+  {
+    id: 'txn-24',
+    type: 'payment',
+    amount: 6120.00,
+    status: 'completed',
+    description: 'Payment received for gaming campaign',
+    createdAt: '2025-10-30T16:00:00Z',
+    completedAt: '2025-10-30T16:00:00Z',
+    relatedTo: {
+      type: 'campaign',
+      id: 'campaign-5',
+      title: 'Gaming Gear Review',
+    },
+  },
+  {
+    id: 'txn-25',
+    type: 'fee',
+    amount: -680.00,
+    status: 'completed',
+    description: 'Platform fee (10%)',
+    createdAt: '2025-10-30T16:00:00Z',
+    completedAt: '2025-10-30T16:00:00Z',
+  },
+  {
+    id: 'txn-26',
+    type: 'withdrawal',
+    amount: -5000.00,
+    status: 'completed',
+    description: 'Withdrawal to Mastercard (****5555)',
+    createdAt: '2025-10-27T13:00:00Z',
+    completedAt: '2025-10-27T14:30:00Z',
+    relatedTo: {
+      type: 'withdrawal',
+      id: 'wd-5',
+    },
+  },
+  {
+    id: 'txn-27',
+    type: 'fee',
+    amount: -2.50,
+    status: 'completed',
+    description: 'Withdrawal processing fee',
+    createdAt: '2025-10-27T13:00:00Z',
+    completedAt: '2025-10-27T13:00:00Z',
+  },
+
+  // Additional historical transactions for Creator 1
+  {
+    id: 'txn-28',
+    type: 'payment',
+    amount: 2700.00,
+    status: 'completed',
+    description: 'Payment received for beauty collaboration',
+    createdAt: '2025-09-15T10:00:00Z',
+    completedAt: '2025-09-15T10:00:00Z',
+  },
+  {
+    id: 'txn-29',
+    type: 'withdrawal',
+    amount: -2500.00,
+    status: 'completed',
+    description: 'Withdrawal to PayPal',
+    createdAt: '2025-09-10T09:00:00Z',
+    completedAt: '2025-09-10T10:30:00Z',
+  },
+  {
+    id: 'txn-30',
+    type: 'payment',
+    amount: 3200.00,
+    status: 'completed',
+    description: 'Payment received for sponsored content',
+    createdAt: '2025-08-20T14:00:00Z',
+    completedAt: '2025-08-20T14:00:00Z',
+  },
+];
+
+// ===================================
+// WITHDRAWAL REQUESTS
+// ===================================
+
+export const withdrawalRequests: WithdrawalRequest[] = [
+  {
+    id: 'wd-1',
+    userId: 'creator-1',
+    amount: 1500.00,
+    paymentMethodId: 'pm-1',
+    status: 'completed',
+    requestedAt: '2025-10-25T09:15:00Z',
+    processedAt: '2025-10-25T09:30:00Z',
+    completedAt: '2025-10-25T11:45:00Z',
+    transactionId: 'txn-3',
+    processingFee: 2.50,
+    netAmount: 1497.50,
+  },
+  {
+    id: 'wd-2',
+    userId: 'creator-1',
+    amount: 2000.00,
+    paymentMethodId: 'pm-2',
+    status: 'completed',
+    requestedAt: '2025-10-15T08:20:00Z',
+    processedAt: '2025-10-15T10:00:00Z',
+    completedAt: '2025-10-17T14:30:00Z',
+    estimatedArrival: '2025-10-20T00:00:00Z',
+    transactionId: 'txn-8',
+    processingFee: 2.50,
+    netAmount: 1997.50,
+  },
+  {
+    id: 'wd-3',
+    userId: 'creator-2',
+    amount: 3000.00,
+    paymentMethodId: 'pm-3',
+    status: 'completed',
+    requestedAt: '2025-10-28T10:30:00Z',
+    processedAt: '2025-10-28T11:00:00Z',
+    completedAt: '2025-10-28T12:00:00Z',
+    transactionId: 'txn-14',
+    processingFee: 2.50,
+    netAmount: 2997.50,
+  },
+  {
+    id: 'wd-4',
+    userId: 'creator-3',
+    amount: 1800.00,
+    paymentMethodId: 'pm-5',
+    status: 'processing',
+    requestedAt: '2025-11-01T11:20:00Z',
+    processedAt: '2025-11-01T12:00:00Z',
+    estimatedArrival: '2025-11-06T00:00:00Z',
+    transactionId: 'txn-19',
+    processingFee: 2.50,
+    netAmount: 1797.50,
+  },
+  {
+    id: 'wd-5',
+    userId: 'creator-5',
+    amount: 5000.00,
+    paymentMethodId: 'pm-7',
+    status: 'completed',
+    requestedAt: '2025-10-27T13:00:00Z',
+    processedAt: '2025-10-27T13:30:00Z',
+    completedAt: '2025-10-27T14:30:00Z',
+    transactionId: 'txn-26',
+    processingFee: 2.50,
+    netAmount: 4997.50,
+  },
+  {
+    id: 'wd-6',
+    userId: 'creator-1',
+    amount: 1200.00,
+    paymentMethodId: 'pm-1',
+    status: 'pending',
+    requestedAt: '2025-11-03T14:00:00Z',
+    processingFee: 2.50,
+    netAmount: 1197.50,
+  },
+  {
+    id: 'wd-7',
+    userId: 'creator-2',
+    amount: 800.00,
+    paymentMethodId: 'pm-4',
+    status: 'failed',
+    requestedAt: '2025-10-20T16:00:00Z',
+    processedAt: '2025-10-20T17:00:00Z',
+    failedReason: 'Insufficient funds in account',
+    processingFee: 2.50,
+    netAmount: 797.50,
+  },
+  {
+    id: 'wd-8',
+    userId: 'creator-3',
+    amount: 2500.00,
+    paymentMethodId: 'pm-5',
+    status: 'completed',
+    requestedAt: '2025-09-25T10:00:00Z',
+    processedAt: '2025-09-25T11:00:00Z',
+    completedAt: '2025-09-28T15:00:00Z',
+    estimatedArrival: '2025-09-30T00:00:00Z',
+    processingFee: 2.50,
+    netAmount: 2497.50,
+  },
+];
+
+export const getConversationsByUserId = (userId: string, role: 'brand' | 'creator') => {
+  if (role === 'brand') {
+    return conversations.filter((c) => c.brandId === userId);
+  }
+  return conversations.filter((c) => c.creatorId === userId);
+};
+
+export const getMessagesByConversationId = (conversationId: string) => {
+  return messages.filter((m) => m.conversationId === conversationId);
+};
+
+export const getConversationById = (id: string) => {
+  return conversations.find((c) => c.id === id);
+};
+
+// Payment helper functions
+export const getPaymentMethodsByUserId = (userId: string) => {
+  return paymentMethods.filter((pm) => pm.userId === userId);
+};
+
+export const getBalanceByUserId = (userId: string) => {
+  return creatorBalances.find((b) => b.userId === userId);
+};
+
+export const getTransactionsByUserId = (userId: string) => {
+  // Get transactions based on campaign/collaboration relationships
+  const userTransactions = transactions.filter((t) => {
+    // For now, we'll filter by checking if transaction IDs match patterns
+    // In a real app, this would join with collaborations table
+    return t.id.startsWith('txn-');
+  });
+  return userTransactions;
+};
+
+export const getWithdrawalsByUserId = (userId: string) => {
+  return withdrawalRequests.filter((wd) => wd.userId === userId);
+};
+
+export const getPaymentMethodById = (id: string) => {
+  return paymentMethods.find((pm) => pm.id === id);
 };
 
 // Mock local storage helpers
