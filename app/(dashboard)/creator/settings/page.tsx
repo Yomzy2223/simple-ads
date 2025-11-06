@@ -160,7 +160,7 @@ export default function CreatorSettingsPage() {
       name: profileData.name,
       email: profileData.email,
       creatorProfile: {
-        ...user?.creatorProfile!,
+        ...user?.creatorProfile,
         bio: profileData.bio,
         location: profileData.location,
         niche: profileData.niches,

@@ -29,12 +29,16 @@ export const CATEGORIES: { value: Category; label: string; icon: string }[] = [
 // PLATFORMS
 // ===================================
 
-export const PLATFORMS: { value: Platform; label: string; icon: string }[] = [
-  { value: 'instagram', label: 'Instagram', icon: '📷' },
-  { value: 'tiktok', label: 'TikTok', icon: '🎵' },
-  { value: 'youtube', label: 'YouTube', icon: '▶️' },
-  { value: 'twitter', label: 'Twitter', icon: '🐦' },
+export const PLATFORMS: { value: Platform; label: string; icon: string; color: string }[] = [
+  { value: 'instagram', label: 'Instagram', icon: '📷', color: '#E4405F' },
+  { value: 'tiktok', label: 'TikTok', icon: '🎵', color: '#000000' },
+  { value: 'youtube', label: 'YouTube', icon: '▶️', color: '#FF0000' },
+  { value: 'twitter', label: 'Twitter', icon: '🐦', color: '#1DA1F2' },
 ];
+
+// Export lowercase aliases for convenience
+export const categories = CATEGORIES;
+export const platforms = PLATFORMS;
 
 // ===================================
 // DELIVERABLE TYPES
