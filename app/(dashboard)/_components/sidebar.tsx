@@ -12,6 +12,7 @@ import {
   Settings,
   Search,
   Briefcase,
+  Wallet,
   LucideIcon,
 } from 'lucide-react';
 import { UserRole } from '@/app/_lib/types';
@@ -34,6 +35,7 @@ const creatorNavItems: NavItem[] = [
   { label: 'Dashboard', href: '/creator/dashboard', icon: LayoutDashboard },
   { label: 'Marketplace', href: '/creator/marketplace', icon: Search },
   { label: 'My Campaigns', href: '/creator/my-campaigns', icon: Briefcase },
+  { label: 'Payments', href: '/creator/payments', icon: Wallet },
   { label: 'Messages', href: '/creator/messages', icon: MessageSquare },
   { label: 'Settings', href: '/creator/settings', icon: Settings },
 ];
