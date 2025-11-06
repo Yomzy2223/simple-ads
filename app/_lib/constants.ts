@@ -113,6 +113,48 @@ export const PAYMENT_METHODS = [
   { value: 'stripe', label: 'Credit/Debit Card', icon: '💳' },
 ] as const;
 
+export const PAYMENT_METHOD_TYPES = [
+  { value: 'paypal', label: 'PayPal', description: 'Instant transfer to your PayPal account' },
+  { value: 'bank_account', label: 'Bank Account', description: '3-5 business days to your bank' },
+  { value: 'stripe', label: 'Debit Card', description: 'Fast transfer to your debit card' },
+] as const;
+
+// ===================================
+// TRANSACTION & WITHDRAWAL CONSTANTS
+// ===================================
+
+export const TRANSACTION_TYPES = [
+  { value: 'payment', label: 'Payment Received', description: 'Payment from a completed campaign' },
+  { value: 'withdrawal', label: 'Withdrawal', description: 'Funds withdrawn to your account' },
+  { value: 'escrow', label: 'Escrowed', description: 'Funds held in escrow' },
+  { value: 'release', label: 'Released', description: 'Escrowed funds released' },
+  { value: 'fee', label: 'Platform Fee', description: 'Service fee charged by platform' },
+  { value: 'refund', label: 'Refund', description: 'Payment refunded' },
+] as const;
+
+export const TRANSACTION_STATUSES = [
+  { value: 'pending', label: 'Pending', color: 'secondary' },
+  { value: 'completed', label: 'Completed', color: 'default' },
+  { value: 'failed', label: 'Failed', color: 'destructive' },
+  { value: 'cancelled', label: 'Cancelled', color: 'secondary' },
+] as const;
+
+export const WITHDRAWAL_STATUSES = [
+  { value: 'pending', label: 'Pending', description: 'Withdrawal request received' },
+  { value: 'processing', label: 'Processing', description: 'Withdrawal is being processed' },
+  { value: 'completed', label: 'Completed', description: 'Funds transferred successfully' },
+  { value: 'failed', label: 'Failed', description: 'Withdrawal failed' },
+  { value: 'cancelled', label: 'Cancelled', description: 'Withdrawal was cancelled' },
+] as const;
+
+// ===================================
+// PAYMENT SETTINGS
+// ===================================
+
+export const MINIMUM_WITHDRAWAL_AMOUNT = 50;
+export const PLATFORM_FEE_PERCENTAGE = 10;
+export const WITHDRAWAL_PROCESSING_FEE = 2.5;
+
 // ===================================
 // COUNTRIES
 // ===================================

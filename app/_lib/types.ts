@@ -313,16 +313,72 @@ export interface Wallet {
 
 export interface Transaction {
   id: string;
-  type: 'deposit' | 'withdrawal' | 'escrow' | 'release' | 'fee' | 'refund';
+  type: 'deposit' | 'withdrawal' | 'escrow' | 'release' | 'fee' | 'refund' | 'payment';
   amount: number;
-  status: 'pending' | 'completed' | 'failed';
+  status: 'pending' | 'completed' | 'failed' | 'cancelled';
   description: string;
   createdAt: string;
   completedAt?: string;
   relatedTo?: {
-    type: 'campaign' | 'collaboration';
+    type: 'campaign' | 'collaboration' | 'withdrawal';
     id: string;
+    title?: string;
   };
+}
+
+export type PaymentMethodType = 'paypal' | 'bank_account' | 'stripe';
+
+export interface PaymentMethod {
+  id: string;
+  userId: string;
+  type: PaymentMethodType;
+  isDefault: boolean;
+  // PayPal
+  email?: string;
+  // Bank Account
+  accountHolderName?: string;
+  accountNumber?: string;
+  routingNumber?: string;
+  bankName?: string;
+  // Stripe
+  last4?: string;
+  brand?: string;
+  expiryMonth?: string;
+  expiryYear?: string;
+  // Metadata
+  createdAt: string;
+  verifiedAt?: string;
+  isVerified: boolean;
+}
+
+export type WithdrawalStatus = 'pending' | 'processing' | 'completed' | 'failed' | 'cancelled';
+
+export interface WithdrawalRequest {
+  id: string;
+  userId: string;
+  amount: number;
+  paymentMethodId: string;
+  paymentMethod?: PaymentMethod;
+  status: WithdrawalStatus;
+  requestedAt: string;
+  processedAt?: string;
+  completedAt?: string;
+  failedReason?: string;
+  transactionId?: string;
+  estimatedArrival?: string;
+  processingFee: number;
+  netAmount: number;
+}
+
+export interface CreatorBalance {
+  userId: string;
+  available: number;
+  pending: number;
+  escrowed: number;
+  lifetime: number;
+  totalWithdrawn: number;
+  lastPayoutDate?: string;
+  nextPayoutDate?: string;
 }
 
 // ===================================
