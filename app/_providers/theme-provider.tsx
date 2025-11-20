@@ -26,45 +26,53 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 // ===================================
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>('system');
-  const [resolvedTheme, setResolvedTheme] = useState<'light' | 'dark'>('light');
-
-  // Load theme from localStorage on mount
-  useEffect(() => {
-    const storedTheme = localStorage.getItem('theme') as Theme;
-    if (storedTheme) {
-      setThemeState(storedTheme);
+  // Lazy initialize theme from localStorage
+  const [theme, setThemeState] = useState<Theme>(() => {
+    if (typeof window !== 'undefined') {
+      return (localStorage.getItem('theme') as Theme) || 'system';
     }
-  }, []);
+    return 'system';
+  });
 
-  // Resolve system theme
+  // Lazy initialize resolved theme
+  const [resolvedTheme, setResolvedTheme] = useState<'light' | 'dark'>(() => {
+    if (typeof window !== 'undefined') {
+      const currentTheme = (localStorage.getItem('theme') as Theme) || 'system';
+      if (currentTheme === 'system') {
+        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      return currentTheme as 'light' | 'dark';
+    }
+    return 'light';
+  });
+
+  // Resolve system theme and update DOM
   useEffect(() => {
     const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
     const updateResolvedTheme = () => {
-      if (theme === 'system') {
-        setResolvedTheme(mediaQuery.matches ? 'dark' : 'light');
-      } else {
-        setResolvedTheme(theme as 'light' | 'dark');
-      }
+      const newResolvedTheme =
+        theme === 'system'
+          ? mediaQuery.matches
+            ? 'dark'
+            : 'light'
+          : (theme as 'light' | 'dark');
+
+      setResolvedTheme(newResolvedTheme);
+      
+      const root = document.documentElement;
+      root.classList.remove('light', 'dark');
+      root.classList.add(newResolvedTheme);
     };
 
+    // Initial update is handled by lazy state, but we need to ensure DOM is synced
+    // and listeners are set up.
+    // We call it here to ensure DOM sync if something changed or if it's the first effect run.
     updateResolvedTheme();
 
-    // Listen for system theme changes
     mediaQuery.addEventListener('change', updateResolvedTheme);
-
-    return () => {
-      mediaQuery.removeEventListener('change', updateResolvedTheme);
-    };
+    return () => mediaQuery.removeEventListener('change', updateResolvedTheme);
   }, [theme]);
-
-  // Apply theme to document
-  useEffect(() => {
-    const root = document.documentElement;
-    root.classList.remove('light', 'dark');
-    root.classList.add(resolvedTheme);
-  }, [resolvedTheme]);
 
   /**
    * Set theme and save to localStorage
@@ -78,10 +86,23 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
    * Toggle between light and dark
    */
   const toggleTheme = () => {
-    const currentResolved = resolvedTheme;
-    const newTheme = currentResolved === 'light' ? 'dark' : 'light';
-    setTheme(newTheme);
+    setThemeState((prev) => {
+      // If system, we need to know what it currently resolves to
+      if (prev === 'system') {
+        return resolvedTheme === 'light' ? 'dark' : 'light';
+      }
+      return prev === 'light' ? 'dark' : 'light';
+    });
   };
+
+  // Update localStorage when theme changes via toggle/set
+  useEffect(() => {
+    if (theme !== 'system') {
+      localStorage.setItem('theme', theme);
+    } else {
+      localStorage.removeItem('theme');
+    }
+  }, [theme]);
 
   const value: ThemeContextType = {
     theme,
