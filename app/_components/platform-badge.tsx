@@ -9,26 +9,26 @@ interface PlatformBadgeProps {
   showIcon?: boolean;
 }
 
-const platformConfig: Record<Platform, { icon: typeof Instagram; label: string; gradient: string }> = {
+const platformConfig: Record<Platform, { icon: typeof Instagram; label: string; color: string }> = {
   instagram: {
     icon: Instagram,
     label: 'Instagram',
-    gradient: 'from-purple-600 to-pink-600',
+    color: 'text-pink-600 dark:text-pink-400',
   },
   tiktok: {
     icon: Music,
     label: 'TikTok',
-    gradient: 'from-black to-cyan-500',
+    color: 'text-cyan-600 dark:text-cyan-400',
   },
   youtube: {
     icon: Youtube,
     label: 'YouTube',
-    gradient: 'from-red-600 to-red-700',
+    color: 'text-red-600 dark:text-red-400',
   },
   twitter: {
     icon: Twitter,
     label: 'Twitter',
-    gradient: 'from-blue-400 to-blue-600',
+    color: 'text-blue-500 dark:text-blue-400',
   },
 };
 
@@ -37,8 +37,8 @@ export function PlatformBadge({ platform, className, showIcon = true }: Platform
   const Icon = config.icon;
 
   return (
-    <Badge variant="secondary" className={cn('gap-1.5', className)}>
-      {showIcon && <Icon className="w-3 h-3" />}
+    <Badge variant="outline" className={cn('gap-1.5 bg-background hover:bg-accent transition-colors', className)}>
+      {showIcon && <Icon className={cn("w-3.5 h-3.5", config.color)} />}
       <span>{config.label}</span>
     </Badge>
   );
@@ -49,8 +49,8 @@ export function PlatformIcon({ platform, className }: { platform: Platform; clas
   const Icon = config.icon;
 
   return (
-    <div className={cn('rounded-full bg-gradient-to-br p-1.5', config.gradient, className)}>
-      <Icon className="w-4 h-4 text-white" />
+    <div className={cn('rounded-full bg-muted p-2', className)}>
+      <Icon className={cn("w-4 h-4", config.color)} />
     </div>
   );
 }

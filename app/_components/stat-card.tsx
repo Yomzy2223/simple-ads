@@ -16,23 +16,25 @@ interface StatCardProps {
 
 export function StatCard({ title, value, icon: Icon, description, trend, className }: StatCardProps) {
   return (
-    <Card className={cn('', className)}>
+    <Card className={cn('overflow-hidden transition-all hover:shadow-md', className)}>
       <CardContent className="p-6">
         <div className="flex items-center justify-between mb-4">
           <p className="text-sm font-medium text-muted-foreground">{title}</p>
-          <div className="p-2 bg-muted rounded-lg">
-            <Icon className="w-4 h-4 text-muted-foreground" />
+          <div className="p-2 bg-primary/10 rounded-full">
+            <Icon className="w-4 h-4 text-primary" />
           </div>
         </div>
         <div>
-          <h3 className="text-2xl font-bold mb-1">{value}</h3>
+          <h3 className="text-2xl font-bold mb-1 tracking-tight">{value}</h3>
           {(description || trend) && (
             <div className="flex items-center gap-2">
               {trend && (
                 <span
                   className={cn(
-                    'text-xs font-medium',
-                    trend.isPositive ? 'text-green-600 dark:text-green-500' : 'text-red-600 dark:text-red-500'
+                    'text-xs font-medium px-1.5 py-0.5 rounded-full',
+                    trend.isPositive 
+                      ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400' 
+                      : 'bg-rose-100 text-rose-700 dark:bg-rose-900/30 dark:text-rose-400'
                   )}
                 >
                   {trend.isPositive ? '↑' : '↓'} {Math.abs(trend.value)}%

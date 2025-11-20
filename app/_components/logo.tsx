@@ -19,10 +19,10 @@ export function Logo({ className, showText = true, size = 'md' }: LogoProps) {
 
   return (
     <Link href="/" className={cn('flex items-center gap-2 font-bold', className)}>
-      <div className="bg-gradient-to-br from-purple-600 to-pink-600 p-1.5 rounded-lg">
-        <Sparkles className={cn('text-white', sizes.icon)} />
+      <div className="bg-primary text-primary-foreground p-1.5 rounded-lg">
+        <Sparkles className={cn('fill-current', sizes.icon)} />
       </div>
-      {showText && <span className={cn('bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent', sizes.text)}>CreatorConnect</span>}
+      {showText && <span className={cn('text-foreground tracking-tight', sizes.text)}>CreatorConnect</span>}
     </Link>
   );
 }
