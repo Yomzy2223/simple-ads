@@ -31,6 +31,7 @@ import {
   CheckCircle,
   Upload,
 } from 'lucide-react';
+import { Category } from '@/app/_lib/types';
 
 export default function BrandSettingsPage() {
   const { user, updateUser, logout } = useAuth();
@@ -217,7 +218,7 @@ export default function BrandSettingsPage() {
                 <Label htmlFor="category">Industry Category</Label>
                 <Select
                   value={profileData.category}
-                  onValueChange={(value) => setProfileData({ ...profileData, category: value })}
+                  onValueChange={(value) => setProfileData({ ...profileData, category: value as Category })}
                 >
                   <SelectTrigger>
                     <SelectValue />

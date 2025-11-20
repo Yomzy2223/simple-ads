@@ -31,7 +31,7 @@ import {
   AlertTriangle,
 } from 'lucide-react';
 import { platforms, categories } from '@/app/_lib/constants';
-import type { Platform } from '@/app/_lib/types';
+import type { Platform, SocialAccount, Category } from '@/app/_lib/types';
 import {
   Dialog,
   DialogContent,
@@ -160,6 +160,9 @@ export default function CreatorSettingsPage() {
       name: profileData.name,
       email: profileData.email,
       creatorProfile: {
+        portfolio: [],
+        socialAccounts: [],
+        pricing: [],
         ...user?.creatorProfile,
         bio: profileData.bio,
         location: profileData.location,
@@ -216,12 +219,13 @@ export default function CreatorSettingsPage() {
 
   const handleConnectSocial = (platform: Platform) => {
     // Simulate OAuth connection
-    const newAccount = {
+    const newAccount: SocialAccount = {
       platform,
-      username: `@demo_${platform}`,
+      handle: `@demo_${platform}`,
       followers: Math.floor(Math.random() * 500000) + 50000,
       engagementRate: Math.floor(Math.random() * 8) + 3,
-      url: `https://${platform}.com/demo`,
+      verified: false,
+      connectedAt: new Date().toISOString(),
     };
 
     setSocialAccounts((prev) => [...prev, newAccount]);
@@ -268,7 +272,7 @@ export default function CreatorSettingsPage() {
     setTimeout(() => setSavedMessage(false), 3000);
   };
 
-  const toggleNiche = (niche: string) => {
+  const toggleNiche = (niche: Category) => {
     setProfileData((prev) => ({
       ...prev,
       niches: prev.niches.includes(niche)
@@ -556,7 +560,7 @@ export default function CreatorSettingsPage() {
                         <h4 className="font-semibold capitalize">{platform.label}</h4>
                         {isConnected && account ? (
                           <div className="flex items-center gap-4 text-sm text-muted-foreground">
-                            <span>{account.username}</span>
+                            <span>{account.handle}</span>
                             <span>•</span>
                             <span>{account.followers.toLocaleString()} followers</span>
                             <span>•</span>
