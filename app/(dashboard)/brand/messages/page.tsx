@@ -115,8 +115,7 @@ export default function BrandMessagesPage() {
         <Card className="col-span-4 flex flex-col">
           <div className="p-4 border-b">
             <SearchInput
-              value={searchQuery}
-              onChange={setSearchQuery}
+              onSearch={setSearchQuery}
               placeholder="Search conversations..."
             />
           </div>

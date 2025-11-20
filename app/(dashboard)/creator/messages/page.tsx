@@ -84,7 +84,6 @@ export default function CreatorMessagesPage() {
     };
 
     dummyMessages.push(message);
-    setMessages([...messages, message]);
 
     // Update last message in conversation
     const conv = dummyConversations.find((c) => c.id === selectedConversation.id);
@@ -98,6 +97,9 @@ export default function CreatorMessagesPage() {
       };
       conv.updatedAt = message.createdAt;
     }
+
+    // Force re-render by updating selected conversation
+    setSelectedConversation({ ...selectedConversation });
 
     setNewMessage('');
     setTimeout(scrollToBottom, 100);
@@ -136,8 +138,7 @@ export default function CreatorMessagesPage() {
         <Card className="col-span-4 flex flex-col">
           <div className="p-4 border-b">
             <SearchInput
-              value={searchQuery}
-              onChange={setSearchQuery}
+              onSearch={setSearchQuery}
               placeholder="Search conversations..."
             />
           </div>
