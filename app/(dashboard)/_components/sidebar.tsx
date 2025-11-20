@@ -49,9 +49,9 @@ export function Sidebar({ role }: SidebarProps) {
   const navItems = role === 'brand' ? brandNavItems : creatorNavItems;
 
   return (
-    <aside className="hidden md:flex flex-col w-64 border-r bg-muted/30 h-screen sticky top-0">
+    <aside className="hidden md:flex flex-col w-64 border-r bg-sidebar text-sidebar-foreground h-screen sticky top-0">
       {/* Logo */}
-      <div className="h-16 flex items-center px-6 border-b">
+      <div className="h-16 flex items-center px-6 border-b border-sidebar-border">
         <Logo size="sm" />
       </div>
 
@@ -66,13 +66,13 @@ export function Sidebar({ role }: SidebarProps) {
               key={item.href}
               href={item.href}
               className={cn(
-                'flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors',
+                'flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors',
                 isActive
-                  ? 'bg-primary text-primary-foreground'
-                  : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                  ? 'bg-sidebar-accent text-sidebar-accent-foreground shadow-sm'
+                  : 'text-muted-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-foreground'
               )}
             >
-              <Icon className="w-5 h-5" />
+              <Icon className={cn("w-4 h-4", isActive ? "text-primary" : "text-muted-foreground")} />
               {item.label}
             </Link>
           );
@@ -80,13 +80,13 @@ export function Sidebar({ role }: SidebarProps) {
       </nav>
 
       {/* Footer Info */}
-      <div className="p-4 border-t">
-        <div className="px-4 py-3 rounded-lg bg-muted">
-          <p className="text-xs font-medium mb-1">
+      <div className="p-4 border-t border-sidebar-border">
+        <div className="px-4 py-3 rounded-lg bg-sidebar-accent/50 border border-sidebar-border">
+          <p className="text-xs font-medium mb-0.5 text-sidebar-foreground">
             {role === 'brand' ? 'Brand Account' : 'Creator Account'}
           </p>
           <p className="text-xs text-muted-foreground">
-            {role === 'brand' ? 'Launch campaigns and collaborate' : 'Find work and get paid'}
+            {role === 'brand' ? 'Launch campaigns' : 'Find work'}
           </p>
         </div>
       </div>

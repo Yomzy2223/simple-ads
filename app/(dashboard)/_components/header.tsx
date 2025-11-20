@@ -44,7 +44,7 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-40 w-full border-b bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/60">
       <div className="flex h-16 items-center gap-4 px-4 md:px-6">
         {/* Mobile Menu */}
         <Sheet>
@@ -53,7 +53,7 @@ export function Header() {
               <Menu className="w-5 h-5" />
             </Button>
           </SheetTrigger>
-          <SheetContent side="left" className="p-0 w-64">
+          <SheetContent side="left" className="p-0 w-64 border-r-sidebar-border bg-sidebar">
             <Sidebar role={user.role} />
           </SheetContent>
         </Sheet>
@@ -69,7 +69,7 @@ export function Header() {
         {/* Actions */}
         <div className="flex items-center gap-2">
           {/* Theme Toggle */}
-          <Button variant="ghost" size="icon" onClick={toggleTheme}>
+          <Button variant="ghost" size="icon" onClick={toggleTheme} className="text-muted-foreground hover:text-foreground">
             {resolvedTheme === 'dark' ? (
               <Sun className="w-5 h-5" />
             ) : (
@@ -80,12 +80,12 @@ export function Header() {
           {/* Notifications */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon" className="relative">
+              <Button variant="ghost" size="icon" className="relative text-muted-foreground hover:text-foreground">
                 <Bell className="w-5 h-5" />
                 {unreadCount > 0 && (
                   <Badge
                     variant="destructive"
-                    className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0 text-xs"
+                    className="absolute -top-1 -right-1 h-4 w-4 flex items-center justify-center p-0 text-[10px]"
                   >
                     {unreadCount}
                   </Badge>
@@ -128,9 +128,12 @@ export function Header() {
           {/* User Menu */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="gap-2">
+              <Button variant="ghost" className="gap-2 pl-2 pr-4 rounded-full border border-transparent hover:border-border hover:bg-muted/50">
                 <UserAvatar user={user} size="sm" />
-                <span className="hidden md:inline text-sm font-medium">{user.name}</span>
+                <div className="hidden md:flex flex-col items-start text-left">
+                  <span className="text-sm font-medium leading-none">{user.name}</span>
+                  <span className="text-xs text-muted-foreground leading-none mt-1 capitalize">{user.role}</span>
+                </div>
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-56">
@@ -150,7 +153,7 @@ export function Header() {
                 Switch to {user.role === 'brand' ? 'Creator' : 'Brand'}
               </DropdownMenuItem>
               <DropdownMenuSeparator />
-              <DropdownMenuItem onClick={handleLogout} className="text-red-600">
+              <DropdownMenuItem onClick={handleLogout} className="text-destructive focus:text-destructive">
                 <LogOut className="mr-2 w-4 h-4" />
                 Log out
               </DropdownMenuItem>
