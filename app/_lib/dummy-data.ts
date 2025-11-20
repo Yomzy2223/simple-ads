@@ -1741,7 +1741,7 @@ export const transactions: Transaction[] = [
     id: 'txn-19',
     type: 'withdrawal',
     amount: -1800.00,
-    status: 'processing',
+    status: 'pending',
     description: 'Withdrawal to Bank of America (****9876)',
     createdAt: '2025-11-01T11:20:00Z',
     relatedTo: {
