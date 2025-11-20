@@ -18,7 +18,7 @@ import { CampaignsStats } from './_components/campaigns-stats';
 import { ApplicationCard } from './_components/application-card';
 import { CampaignCard } from './_components/campaign-card';
 import { ApplicationDetailsDialog } from './_components/application-details-dialog';
-import { Search, FileX, Briefcase } from 'lucide-react';
+import { Search, FileX, Briefcase, ArrowRight } from 'lucide-react';
 import { Application, ApplicationStatus } from '@/app/_lib/types';
 import Link from 'next/link';
 
@@ -45,21 +45,21 @@ export default function CreatorMyCampaignsPage() {
   ];
 
   return (
-    <div className="container mx-auto p-6 space-y-6">
+    <div className="space-y-8 animate-in fade-in duration-500">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold">My Campaigns</h1>
+          <h1 className="text-3xl font-bold tracking-tight">My Campaigns</h1>
           <p className="text-muted-foreground mt-1">
-            Track your applications and active campaigns
+            Track your applications and active campaigns.
           </p>
         </div>
-        <Link href="/creator/marketplace">
-          <Button size="lg">
+        <Button asChild size="lg" className="shadow-md">
+          <Link href="/creator/marketplace">
             <Search className="w-4 h-4 mr-2" />
             Browse Campaigns
-          </Button>
-        </Link>
+          </Link>
+        </Button>
       </div>
 
       {/* Stats */}
@@ -67,10 +67,10 @@ export default function CreatorMyCampaignsPage() {
 
       {/* Tabs */}
       <Tabs defaultValue="all" className="space-y-6">
-        <TabsList className="grid w-full grid-cols-3">
+        <TabsList className="grid w-full grid-cols-3 lg:w-[400px]">
           <TabsTrigger value="all">All Applications</TabsTrigger>
           <TabsTrigger value="active">
-            Active Campaigns ({activeCampaigns.length})
+            Active ({activeCampaigns.length})
           </TabsTrigger>
           <TabsTrigger value="pending">Pending ({stats.pending})</TabsTrigger>
         </TabsList>
@@ -80,9 +80,9 @@ export default function CreatorMyCampaignsPage() {
           {/* Filters */}
           <Card>
             <CardContent className="p-6">
-              <div className="grid gap-4 md:grid-cols-2">
+              <div className="flex flex-col md:flex-row gap-4">
                 {/* Search */}
-                <div className="relative">
+                <div className="relative flex-1">
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                   <Input
                     placeholder="Search campaigns, brands..."
@@ -99,7 +99,7 @@ export default function CreatorMyCampaignsPage() {
                     setFilters({ ...filters, status: value as ApplicationStatus | 'all' })
                   }
                 >
-                  <SelectTrigger>
+                  <SelectTrigger className="w-full md:w-[200px]">
                     <SelectValue placeholder="Filter by status" />
                   </SelectTrigger>
                   <SelectContent>
@@ -142,25 +142,25 @@ export default function CreatorMyCampaignsPage() {
               ))}
             </div>
           ) : (
-            <Card>
+            <Card className="border-dashed">
               <CardContent className="p-12">
                 <div className="flex flex-col items-center justify-center text-center">
-                  <div className="p-4 bg-muted rounded-full mb-4">
-                    <FileX className="w-8 h-8 text-muted-foreground" />
+                  <div className="p-4 bg-primary/10 rounded-full mb-4">
+                    <FileX className="w-8 h-8 text-primary" />
                   </div>
                   <h3 className="font-semibold text-lg mb-2">No applications found</h3>
-                  <p className="text-sm text-muted-foreground max-w-sm mb-4">
+                  <p className="text-sm text-muted-foreground max-w-sm mb-6">
                     {filters.searchQuery || filters.status !== 'all'
                       ? 'Try adjusting your filters to see more results'
                       : "You haven't applied to any campaigns yet. Browse the marketplace to find opportunities!"}
                   </p>
                   {!filters.searchQuery && filters.status === 'all' && (
-                    <Link href="/creator/marketplace">
-                      <Button>
+                    <Button asChild>
+                      <Link href="/creator/marketplace">
                         <Search className="w-4 h-4 mr-2" />
                         Browse Campaigns
-                      </Button>
-                    </Link>
+                      </Link>
+                    </Button>
                   )}
                 </div>
               </CardContent>
@@ -184,22 +184,22 @@ export default function CreatorMyCampaignsPage() {
               </div>
             </>
           ) : (
-            <Card>
+            <Card className="border-dashed">
               <CardContent className="p-12">
                 <div className="flex flex-col items-center justify-center text-center">
-                  <div className="p-4 bg-muted rounded-full mb-4">
-                    <Briefcase className="w-8 h-8 text-muted-foreground" />
+                  <div className="p-4 bg-primary/10 rounded-full mb-4">
+                    <Briefcase className="w-8 h-8 text-primary" />
                   </div>
                   <h3 className="font-semibold text-lg mb-2">No active campaigns</h3>
-                  <p className="text-sm text-muted-foreground max-w-sm mb-4">
+                  <p className="text-sm text-muted-foreground max-w-sm mb-6">
                     Once your applications are accepted, your active campaigns will appear here.
                   </p>
-                  <Link href="/creator/marketplace">
-                    <Button>
+                  <Button asChild>
+                    <Link href="/creator/marketplace">
                       <Search className="w-4 h-4 mr-2" />
                       Browse Campaigns
-                    </Button>
-                  </Link>
+                    </Link>
+                  </Button>
                 </div>
               </CardContent>
             </Card>
@@ -228,22 +228,22 @@ export default function CreatorMyCampaignsPage() {
               </div>
             </>
           ) : (
-            <Card>
+            <Card className="border-dashed">
               <CardContent className="p-12">
                 <div className="flex flex-col items-center justify-center text-center">
-                  <div className="p-4 bg-muted rounded-full mb-4">
-                    <FileX className="w-8 h-8 text-muted-foreground" />
+                  <div className="p-4 bg-primary/10 rounded-full mb-4">
+                    <FileX className="w-8 h-8 text-primary" />
                   </div>
                   <h3 className="font-semibold text-lg mb-2">No pending applications</h3>
-                  <p className="text-sm text-muted-foreground max-w-sm mb-4">
+                  <p className="text-sm text-muted-foreground max-w-sm mb-6">
                     All your applications have been reviewed. Check out new campaigns to apply to!
                   </p>
-                  <Link href="/creator/marketplace">
-                    <Button>
+                  <Button asChild>
+                    <Link href="/creator/marketplace">
                       <Search className="w-4 h-4 mr-2" />
                       Browse Campaigns
-                    </Button>
-                  </Link>
+                    </Link>
+                  </Button>
                 </div>
               </CardContent>
             </Card>

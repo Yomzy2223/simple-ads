@@ -20,7 +20,7 @@ import { formatRelativeTime, formatCurrency, getStatusColor, formatNumber } from
 import { EmptyState } from '@/app/_components/empty-state';
 import { UserAvatar } from '@/app/_components/user-avatar';
 import { PlatformBadge } from '@/app/_components/platform-badge';
-import { FileText, Star, Eye, CheckCircle, X } from 'lucide-react';
+import { FileText, Star, Eye, CheckCircle, X, Filter } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 
@@ -116,82 +116,81 @@ export default function ApplicationsPage() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8 animate-in fade-in duration-500">
       {/* Header */}
       <div>
-        <h1 className="text-3xl font-bold">Applications</h1>
+        <h1 className="text-3xl font-bold tracking-tight">Applications</h1>
         <p className="text-muted-foreground mt-1">Review and manage creator applications</p>
       </div>
 
       {/* Filters */}
-      <Card>
-        <CardContent className="p-6">
-          <div className="grid gap-4 md:grid-cols-3">
-            <SearchInput placeholder="Search applications..." onSearch={setSearchQuery} />
+      <div className="flex flex-col md:flex-row gap-4 items-end md:items-center justify-between">
+        <div className="w-full md:w-1/3">
+          <SearchInput placeholder="Search applications..." onSearch={setSearchQuery} />
+        </div>
+        <div className="flex gap-2 w-full md:w-auto">
+          <Select value={campaignFilter} onValueChange={setCampaignFilter}>
+            <SelectTrigger className="w-[180px]">
+              <SelectValue placeholder="All Campaigns" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All Campaigns</SelectItem>
+              {userCampaigns.map((campaign) => (
+                <SelectItem key={campaign.id} value={campaign.id}>
+                  {campaign.title}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
 
-            <Select value={campaignFilter} onValueChange={setCampaignFilter}>
-              <SelectTrigger>
-                <SelectValue placeholder="All Campaigns" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All Campaigns</SelectItem>
-                {userCampaigns.map((campaign) => (
-                  <SelectItem key={campaign.id} value={campaign.id}>
-                    {campaign.title}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-
-            <Select value={sortBy} onValueChange={setSortBy}>
-              <SelectTrigger>
-                <SelectValue placeholder="Sort by" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="recent">Most Recent</SelectItem>
-                <SelectItem value="followers">Most Followers</SelectItem>
-                <SelectItem value="rating">Highest Rated</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-        </CardContent>
-      </Card>
+          <Select value={sortBy} onValueChange={setSortBy}>
+            <SelectTrigger className="w-[160px]">
+              <SelectValue placeholder="Sort by" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="recent">Most Recent</SelectItem>
+              <SelectItem value="followers">Most Followers</SelectItem>
+              <SelectItem value="rating">Highest Rated</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
 
       {/* Stats */}
-      <div className="grid gap-4 md:grid-cols-4">
-        <Card>
+      <div className="grid gap-4 grid-cols-2 md:grid-cols-4">
+        <Card className="bg-card/50">
           <CardContent className="p-6">
-            <div className="text-2xl font-bold">{allApplications.length}</div>
-            <p className="text-xs text-muted-foreground">Total Applications</p>
+            <div className="text-2xl font-bold tracking-tight">{allApplications.length}</div>
+            <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mt-1">Total</p>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="bg-yellow-50/50 dark:bg-yellow-900/10 border-yellow-200 dark:border-yellow-800">
           <CardContent className="p-6">
-            <div className="text-2xl font-bold text-yellow-600">{pendingApplications.length}</div>
-            <p className="text-xs text-muted-foreground">Pending Review</p>
+            <div className="text-2xl font-bold text-yellow-600 dark:text-yellow-500">{pendingApplications.length}</div>
+            <p className="text-xs font-medium text-yellow-600/80 dark:text-yellow-500/80 uppercase tracking-wider mt-1">Pending</p>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="bg-emerald-50/50 dark:bg-emerald-900/10 border-emerald-200 dark:border-emerald-800">
           <CardContent className="p-6">
-            <div className="text-2xl font-bold text-green-600">{acceptedApplications.length}</div>
-            <p className="text-xs text-muted-foreground">Accepted</p>
+            <div className="text-2xl font-bold text-emerald-600 dark:text-emerald-500">{acceptedApplications.length}</div>
+            <p className="text-xs font-medium text-emerald-600/80 dark:text-emerald-500/80 uppercase tracking-wider mt-1">Accepted</p>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="bg-rose-50/50 dark:bg-rose-900/10 border-rose-200 dark:border-rose-800">
           <CardContent className="p-6">
-            <div className="text-2xl font-bold text-red-600">{rejectedApplications.length}</div>
-            <p className="text-xs text-muted-foreground">Rejected</p>
+            <div className="text-2xl font-bold text-rose-600 dark:text-rose-500">{rejectedApplications.length}</div>
+            <p className="text-xs font-medium text-rose-600/80 dark:text-rose-500/80 uppercase tracking-wider mt-1">Rejected</p>
           </CardContent>
         </Card>
       </div>
 
       {/* Tabs */}
       <Tabs defaultValue="all" className="space-y-6">
-        <TabsList>
-          <TabsTrigger value="all">All ({filteredApplications.length})</TabsTrigger>
-          <TabsTrigger value="pending">Pending ({pendingApplications.length})</TabsTrigger>
-          <TabsTrigger value="accepted">Accepted ({acceptedApplications.length})</TabsTrigger>
-          <TabsTrigger value="rejected">Rejected ({rejectedApplications.length})</TabsTrigger>
+        <TabsList className="bg-muted/50 p-1">
+          <TabsTrigger value="all" className="data-[state=active]:bg-background data-[state=active]:shadow-sm">All ({filteredApplications.length})</TabsTrigger>
+          <TabsTrigger value="pending" className="data-[state=active]:bg-background data-[state=active]:shadow-sm">Pending ({pendingApplications.length})</TabsTrigger>
+          <TabsTrigger value="accepted" className="data-[state=active]:bg-background data-[state=active]:shadow-sm">Accepted ({acceptedApplications.length})</TabsTrigger>
+          <TabsTrigger value="rejected" className="data-[state=active]:bg-background data-[state=active]:shadow-sm">Rejected ({rejectedApplications.length})</TabsTrigger>
         </TabsList>
 
         <TabsContent value="all">
@@ -224,17 +223,17 @@ export default function ApplicationsPage() {
 
             <div className="space-y-6">
               {/* Creator Info */}
-              <Card>
-                <CardHeader>
+              <Card className="overflow-hidden">
+                <CardHeader className="bg-muted/30 pb-4">
                   <CardTitle className="text-lg">Creator Profile</CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-4">
+                <CardContent className="p-6 space-y-6">
                   <div className="flex items-center gap-4">
                     <UserAvatar user={selectedApplication.creator} size="lg" />
                     <div className="flex-1">
                       <h4 className="font-semibold text-lg">{selectedApplication.creator?.name}</h4>
                       {selectedApplication.creator?.creatorProfile?.rating && (
-                        <div className="flex items-center gap-2 text-sm">
+                        <div className="flex items-center gap-2 text-sm mt-1">
                           <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
                           <span className="font-medium">
                             {selectedApplication.creator.creatorProfile.rating.toFixed(1)}
@@ -246,21 +245,21 @@ export default function ApplicationsPage() {
                         </div>
                       )}
                     </div>
-                    <Badge variant={getStatusColor(selectedApplication.status)}>
+                    <Badge variant={getStatusColor(selectedApplication.status)} className="capitalize">
                       {selectedApplication.status}
                     </Badge>
                   </div>
 
                   {/* Social Accounts */}
                   {selectedApplication.creator?.creatorProfile?.socialAccounts && (
-                    <div className="space-y-2">
-                      <p className="text-sm font-medium">Social Reach</p>
-                      <div className="grid gap-3">
+                    <div className="space-y-3">
+                      <p className="text-sm font-medium text-muted-foreground">Social Reach</p>
+                      <div className="grid gap-3 sm:grid-cols-2">
                         {selectedApplication.creator.creatorProfile.socialAccounts.map(
                           (account: any) => (
                             <div
                               key={account.platform}
-                              className="flex items-center justify-between p-3 rounded-lg bg-muted/50"
+                              className="flex items-center justify-between p-3 rounded-lg border bg-card hover:bg-accent/50 transition-colors"
                             >
                               <div className="flex items-center gap-3">
                                 <PlatformBadge platform={account.platform} />
@@ -289,23 +288,23 @@ export default function ApplicationsPage() {
               {/* Application Details */}
               <div className="space-y-4">
                 <div>
-                  <Label>Pitch</Label>
-                  <p className="text-sm mt-2 p-4 rounded-lg bg-muted/50">
+                  <Label className="text-base">Pitch</Label>
+                  <p className="text-sm mt-2 p-4 rounded-lg bg-muted/30 border leading-relaxed">
                     {selectedApplication.pitch}
                   </p>
                 </div>
 
                 {selectedApplication.proposedRate && (
                   <div>
-                    <Label>Proposed Rate</Label>
-                    <p className="text-2xl font-bold text-green-600 mt-2">
+                    <Label className="text-base">Proposed Rate</Label>
+                    <p className="text-2xl font-bold text-primary mt-2 tracking-tight">
                       {formatCurrency(selectedApplication.proposedRate)}
                     </p>
                   </div>
                 )}
 
                 <div>
-                  <Label>Applied</Label>
+                  <Label className="text-base">Applied</Label>
                   <p className="text-sm text-muted-foreground mt-1">
                     {formatRelativeTime(selectedApplication.createdAt)}
                   </p>
@@ -314,9 +313,10 @@ export default function ApplicationsPage() {
             </div>
 
             {selectedApplication.status === 'pending' && (
-              <DialogFooter className="gap-2">
+              <DialogFooter className="gap-2 sm:gap-0">
                 <Button
                   variant="outline"
+                  className="w-full sm:w-auto"
                   onClick={() => {
                     setIsRejectDialogOpen(true);
                     setIsDetailOpen(false);
@@ -325,7 +325,7 @@ export default function ApplicationsPage() {
                   <X className="mr-2 w-4 h-4" />
                   Reject
                 </Button>
-                <Button onClick={() => handleAccept(selectedApplication)}>
+                <Button className="w-full sm:w-auto" onClick={() => handleAccept(selectedApplication)}>
                   <CheckCircle className="mr-2 w-4 h-4" />
                   Accept Application
                 </Button>
@@ -392,34 +392,34 @@ function ApplicationsList({
   return (
     <div className="grid gap-4">
       {applications.map((application) => (
-        <Card key={application.id} className="hover:border-primary transition-colors cursor-pointer" onClick={() => onViewDetail(application)}>
+        <Card key={application.id} className="hover:border-primary/50 hover:shadow-md transition-all cursor-pointer group" onClick={() => onViewDetail(application)}>
           <CardContent className="p-6">
             <div className="flex items-start gap-4">
-              <UserAvatar user={application.creator} size="lg" />
+              <UserAvatar user={application.creator} size="lg" className="border-2 border-background shadow-sm" />
 
               <div className="flex-1 min-w-0">
                 <div className="flex items-start justify-between mb-2">
                   <div>
-                    <h4 className="font-semibold text-lg">{application.creator?.name}</h4>
+                    <h4 className="font-semibold text-lg group-hover:text-primary transition-colors">{application.creator?.name}</h4>
                     <p className="text-sm text-muted-foreground">
-                      Applied to: {application.campaign?.title}
+                      Applied to: <span className="font-medium text-foreground">{application.campaign?.title}</span>
                     </p>
                   </div>
-                  <Badge variant={getStatusColor(application.status)}>
+                  <Badge variant={getStatusColor(application.status)} className="capitalize">
                     {application.status}
                   </Badge>
                 </div>
 
-                <p className="text-sm mb-3 line-clamp-2">{application.pitch}</p>
+                <p className="text-sm mb-4 line-clamp-2 text-muted-foreground leading-relaxed">{application.pitch}</p>
 
-                <div className="flex items-center gap-4 text-sm">
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
                   {application.proposedRate && (
-                    <span className="font-medium text-green-600">
+                    <span className="font-semibold text-primary">
                       {formatCurrency(application.proposedRate)}
                     </span>
                   )}
                   {application.creator?.creatorProfile?.socialAccounts[0] && (
-                    <span className="flex items-center gap-1">
+                    <span className="flex items-center gap-1.5 text-muted-foreground">
                       <Eye className="w-4 h-4" />
                       {formatNumber(
                         application.creator.creatorProfile.socialAccounts[0].followers
@@ -428,12 +428,12 @@ function ApplicationsList({
                     </span>
                   )}
                   {application.creator?.creatorProfile?.rating && (
-                    <span className="flex items-center gap-1">
+                    <span className="flex items-center gap-1.5 text-muted-foreground">
                       <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
                       {application.creator.creatorProfile.rating.toFixed(1)}
                     </span>
                   )}
-                  <span className="text-muted-foreground">
+                  <span className="text-muted-foreground ml-auto">
                     {formatRelativeTime(application.createdAt)}
                   </span>
                 </div>

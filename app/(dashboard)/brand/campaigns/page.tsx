@@ -9,10 +9,9 @@ import { SearchInput } from '@/app/_components/search-input';
 import { campaigns } from '@/app/_lib/dummy-data';
 import { formatCurrency, formatRelativeTime, getStatusColor } from '@/app/_lib/utils';
 import { PlatformBadge } from '@/app/_components/platform-badge';
-import { Plus, Eye, Clock, MoreVertical } from 'lucide-react';
+import { Plus, Eye, Clock, MoreVertical, Megaphone } from 'lucide-react';
 import Link from 'next/link';
 import { EmptyState } from '@/app/_components/empty-state';
-import { Megaphone } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -54,14 +53,14 @@ export default function BrandCampaignsPage() {
   const draftCampaigns = filteredCampaigns.filter((c) => c.status === 'draft');
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8 animate-in fade-in duration-500">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold">My Campaigns</h1>
+          <h1 className="text-3xl font-bold tracking-tight">My Campaigns</h1>
           <p className="text-muted-foreground mt-1">Manage and track all your campaigns</p>
         </div>
-        <Button asChild size="lg">
+        <Button asChild size="lg" className="shadow-md">
           <Link href="/brand/campaigns/new">
             <Plus className="mr-2 w-4 h-4" />
             New Campaign
@@ -70,21 +69,23 @@ export default function BrandCampaignsPage() {
       </div>
 
       {/* Search */}
-      <SearchInput placeholder="Search campaigns..." onSearch={setSearchQuery} />
+      <div className="max-w-md">
+        <SearchInput placeholder="Search campaigns..." onSearch={setSearchQuery} />
+      </div>
 
       {/* Tabs */}
       <Tabs defaultValue="all" className="space-y-6">
-        <TabsList>
-          <TabsTrigger value="all">
+        <TabsList className="bg-muted/50 p-1">
+          <TabsTrigger value="all" className="data-[state=active]:bg-background data-[state=active]:shadow-sm">
             All ({filteredCampaigns.length})
           </TabsTrigger>
-          <TabsTrigger value="active">
+          <TabsTrigger value="active" className="data-[state=active]:bg-background data-[state=active]:shadow-sm">
             Active ({activeCampaigns.length})
           </TabsTrigger>
-          <TabsTrigger value="completed">
+          <TabsTrigger value="completed" className="data-[state=active]:bg-background data-[state=active]:shadow-sm">
             Completed ({completedCampaigns.length})
           </TabsTrigger>
-          <TabsTrigger value="draft">
+          <TabsTrigger value="draft" className="data-[state=active]:bg-background data-[state=active]:shadow-sm">
             Drafts ({draftCampaigns.length})
           </TabsTrigger>
         </TabsList>
@@ -163,59 +164,77 @@ export default function BrandCampaignsPage() {
 
 function CampaignCard({ campaign }: { campaign: typeof campaigns[0] }) {
   return (
-    <Card>
+    <Card className="transition-all hover:shadow-md hover:border-primary/50">
       <CardContent className="p-6">
-        <div className="flex items-start gap-4">
-          <div className="flex-1">
-            <div className="flex items-start justify-between mb-3">
-              <div>
-                <h3 className="font-semibold text-lg mb-1">{campaign.title}</h3>
-                <p className="text-sm text-muted-foreground line-clamp-2">
-                  {campaign.description}
-                </p>
+        <div className="flex flex-col md:flex-row md:items-start gap-6">
+          <div className="flex-1 space-y-4">
+            <div>
+              <div className="flex items-start justify-between mb-2">
+                <h3 className="font-semibold text-lg tracking-tight">{campaign.title}</h3>
+                <div className="flex items-center gap-2 md:hidden">
+                  <Badge variant={getStatusColor(campaign.status)} className="capitalize">{campaign.status}</Badge>
+                  <CampaignActions />
+                </div>
               </div>
-              <div className="flex items-center gap-2">
-                <Badge variant={getStatusColor(campaign.status)}>{campaign.status}</Badge>
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="icon">
-                      <MoreVertical className="w-4 h-4" />
-                    </Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end">
-                    <DropdownMenuItem>View Details</DropdownMenuItem>
-                    <DropdownMenuItem>Edit Campaign</DropdownMenuItem>
-                    <DropdownMenuItem>View Applications</DropdownMenuItem>
-                    <DropdownMenuItem className="text-red-600">Delete</DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              </div>
+              <p className="text-sm text-muted-foreground line-clamp-2 leading-relaxed">
+                {campaign.description}
+              </p>
             </div>
 
-            <div className="flex flex-wrap gap-2 mb-4">
+            <div className="flex flex-wrap gap-2">
               {campaign.deliverables.slice(0, 4).map((d) => (
                 <PlatformBadge key={d.id} platform={d.platform} />
               ))}
             </div>
 
-            <div className="flex items-center gap-6 text-sm">
+            <div className="flex items-center gap-6 text-sm pt-2">
               {campaign.budget && (
-                <span className="font-semibold text-green-600">
+                <span className="font-semibold text-primary">
                   {formatCurrency(campaign.budget)}
                 </span>
               )}
-              <span className="flex items-center gap-1 text-muted-foreground">
+              <span className="flex items-center gap-1.5 text-muted-foreground">
                 <Eye className="w-4 h-4" />
                 {campaign.applicationsCount} applications
               </span>
-              <span className="flex items-center gap-1 text-muted-foreground">
+              <span className="flex items-center gap-1.5 text-muted-foreground">
                 <Clock className="w-4 h-4" />
                 {formatRelativeTime(campaign.createdAt)}
               </span>
             </div>
           </div>
+
+          <div className="hidden md:flex flex-col items-end gap-3">
+            <div className="flex items-center gap-2">
+              <Badge variant={getStatusColor(campaign.status)} className="capitalize">{campaign.status}</Badge>
+              <CampaignActions />
+            </div>
+            <Button size="sm" variant="outline" asChild>
+              <Link href={`/brand/campaigns/${campaign.id}`}>
+                View Details
+              </Link>
+            </Button>
+          </div>
         </div>
       </CardContent>
     </Card>
+  );
+}
+
+function CampaignActions() {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="ghost" size="icon" className="h-8 w-8">
+          <MoreVertical className="w-4 h-4" />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuItem>View Details</DropdownMenuItem>
+        <DropdownMenuItem>Edit Campaign</DropdownMenuItem>
+        <DropdownMenuItem>View Applications</DropdownMenuItem>
+        <DropdownMenuItem className="text-destructive focus:text-destructive">Delete</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }
